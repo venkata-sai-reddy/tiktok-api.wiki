@@ -10,7 +10,8 @@ URL: https://mindful-tiktok.vercel.app/tiktok/
 
 To start the session user need to provide the access code that he received
 
-### **Endpoint:** `POST /session/start/`
+### **Endpoint:** 
+`POST /session/start/`
 
 ### Request Form Data
 
@@ -53,7 +54,8 @@ The API response returns the following JSON structure:
 
 After finishing the experiment, use session save end point to save the experiment session.
 
-### **Endpoint:** `PUT /session/save/`
+### **Endpoint:** 
+`PUT /session/save/`
 
 ### _Request Form Data_
 
@@ -97,7 +99,8 @@ The API response returns the following JSON structure:
 
 After finishing saving the experiment, use create end point to start the next experiment screen.
 
-### **Endpoint:** `POST /session/create/`
+### **Endpoint:** 
+`POST /session/create/`
 
 ### _Request Form Data_
 
@@ -140,7 +143,8 @@ The API response returns the following JSON structure:
 
 Fetches List of Video Data based on the hashtags provided
 
-### **Endpoint:** `POST /videos/hashtag/`
+### **Endpoint:** 
+`POST /videos/hashtag/`
 
 ### _Request Form Data_
 
@@ -196,7 +200,8 @@ The API response returns the following JSON structure:
 
 Saves the User Interaction to the individual video
 
-### **Endpoint:** `POST /participant/save/`
+### **Endpoint:** 
+`POST /participant/save/`
 
 ### _Request Form Data_
 
