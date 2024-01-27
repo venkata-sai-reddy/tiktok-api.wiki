@@ -12,7 +12,7 @@ URL: https://mindful-tiktok.vercel.app/tiktok/
 
 To start the session user need to provide the access code that he received
 
-## Endpoint
+### Endpoint
 
 ### `POST /session/start/`
 
