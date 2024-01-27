@@ -13,7 +13,7 @@ CREATE TABLE video_info (
     user_name VARCHAR(50) NOT NULL,
     region_code VARCHAR(5) NOT NULL,
     create_time TIMESTAMP,
-    music_id BIGINT DEFAULT NULL,
+    music_id VARCHAR(50) DEFAULT NULL,
     duration BIGINT NOT NULL,
     PRIMARY KEY (video_id),
     FOREIGN KEY (region_code) REFERENCES region_info (region_code)
