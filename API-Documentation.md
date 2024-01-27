@@ -146,7 +146,7 @@ The API response returns the following JSON structure:
 
 ## Get Videos
 
-Fetches Video Data based on the hashtags provided
+Fetches List of Video Data based on the hashtags provided
 
 ## Endpoint
 
@@ -199,4 +199,57 @@ The API response returns the following JSON structure:
         "region_code": "US"
     },
 ]
+```
+***
+
+## Save Participant Interaction
+
+Saves the User Interaction to the individual video
+
+## Endpoint
+
+### `POST /participant/save/`
+
+## Request Form Data
+
+| Parameter       | Type     | Description                               | Requirement |
+|-----------------|----------|-------------------------------------------|-------------|
+| video_id        | string   | Unique identifier for the video.          | Required    |
+| session_id      | string  | Unique identifier for the session.         | Required    |
+| start_time      | string  | Start time of the video watching (Format: "YYYY-MM-DD HH:mm:ss").  | Required    |
+| end_time        | string  | End time of the video watching (Format: "YYYY-MM-DD HH:mm:ss").    | Required    |
+| is_liked        | boolean | Indicates whether the video is liked (true/false).    | Required    |
+
+## Example Request
+
+```json
+{
+    "video_id": "7318911886475545899",
+    "session_id":"6b03ee78-3625-4b99-926f-539c9616af94",
+    "start_time": "2024-01-27 20:40:00",
+    "end_time": "2024-01-27 20:42:12",
+    "is_liked": true
+}
+```
+## Example Response Data
+The API response returns the following JSON structure:
+
+| Field         | Type    | Description                                           |
+|---------------|---------|-------------------------------------------------------|
+| watch_id      | integer | Unique identifier for the watch event.                |
+| start_time    | string  | Start time of the watch event.      |
+| end_time      | string  | End time of the watch event.        |
+| is_liked      | boolean | Indicates whether the video is liked (true/false).    |
+| session_id    | string  | Unique identifier for the session associated with the watch event. |
+| video_id      | string  | Unique identifier for the video.                      |
+
+```json
+{
+    "watch_id": 5,
+    "start_time": "2024-01-28T01:40:00-05:00",
+    "end_time": "2024-01-28T01:42:12-05:00",
+    "is_liked": true,
+    "session_id": "6b03ee78-3625-4b99-926f-539c9616af94",
+    "video_id": "'7318911886475545899'"
+}
 ```
