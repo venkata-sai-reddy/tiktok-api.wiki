@@ -1,5 +1,3 @@
-# API Documentation
-
 ## Overview
 
 Provide a brief overview of API's.
@@ -12,18 +10,16 @@ URL: https://mindful-tiktok.vercel.app/tiktok/
 
 To start the session user need to provide the access code that he received
 
-### Endpoint
+### **Endpoint:** `POST /session/start/`
 
-### `POST /session/start/`
-
-## Request Form Data
+### Request Form Data
 
 | Parameter           | Type    | Description                           | Requirement |
 |---------------------|---------|---------------------------------------|-------------|
 | access_key          | integer | Access code that user received for participating research experiment     | Required    |
 | experiment_condition| integer | Which Experiment screen user is doing | Optional    |
 
-## Example Request
+### _Example Request_
 
 ```json
 {
@@ -31,7 +27,7 @@ To start the session user need to provide the access code that he received
     "experiment_code": 1
 }
 ```
-## Example Response Data
+### _Example Response Data_
 The API response returns the following JSON structure:
 
 | Parameter              | Type   | Description                                  |
@@ -57,18 +53,16 @@ The API response returns the following JSON structure:
 
 After finishing the experiment, use session save end point to save the experiment session.
 
-## Endpoint
+### **Endpoint:** `PUT /session/save/`
 
-### `PUT /session/save/`
-
-## Request Form Data
+### _Request Form Data_
 
 | Parameter           | Type    | Description                           | Requirement |
 |---------------------|---------|---------------------------------------|-------------|
 | session_id          | string  | Session Unique Id generated when experiment is started     | Required    |
 | experiment_condition| integer | Which Experiment screen user is finished | Required    |
 
-## Example Request
+### _Example Request_
 
 ```json
 {
@@ -76,7 +70,7 @@ After finishing the experiment, use session save end point to save the experimen
     "experiment_condition":1
 }
 ```
-## Example Response Data
+### _Example Response Data_
 The API response returns the following JSON structure:
 
 | Parameter              | Type   | Description                                  |
@@ -103,18 +97,16 @@ The API response returns the following JSON structure:
 
 After finishing saving the experiment, use create end point to start the next experiment screen.
 
-## Endpoint
+### **Endpoint:** `POST /session/create/`
 
-### `POST /session/create/`
-
-## Request Form Data
+### _Request Form Data_
 
 | Parameter           | Type    | Description                           | Requirement |
 |---------------------|---------|---------------------------------------|-------------|
 | session_id          | string  | Session Unique Id generated when experiment is started     | Required    |
 | experiment_condition| integer | Next Experiment screen user is Starting | Required    |
 
-## Example Request
+### _Example Request_
 
 ```json
 {
@@ -122,7 +114,7 @@ After finishing saving the experiment, use create end point to start the next ex
     "experiment_condition":2
 }
 ```
-## Example Response Data
+### _Example Response Data_
 The API response returns the following JSON structure:
 
 | Parameter              | Type   | Description                                  |
@@ -148,24 +140,22 @@ The API response returns the following JSON structure:
 
 Fetches List of Video Data based on the hashtags provided
 
-## Endpoint
+### **Endpoint:** `POST /videos/hashtag/`
 
-### `POST /videos/hashtag/`
-
-## Request Form Data
+### _Request Form Data_
 
 | Parameter     | Type         | Description                           | Requirement |
 |---------------|--------------|---------------------------------------|-------------|
 | hashtags      | List[string] | List of Hashtags User choose          | Required    |
 
-## Example Request
+### _Example Request_
 
 ```json
 {
     "hashtags": ["mining", "nfl"]
 }
 ```
-## Example Response Data
+### _Example Response Data_
 The API response returns the following JSON structure:
 
 | Field           | Type   | Description                                                                                                            |
@@ -206,11 +196,9 @@ The API response returns the following JSON structure:
 
 Saves the User Interaction to the individual video
 
-## Endpoint
+### **Endpoint:** `POST /participant/save/`
 
-### `POST /participant/save/`
-
-## Request Form Data
+### _Request Form Data_
 
 | Parameter       | Type     | Description                               | Requirement |
 |-----------------|----------|-------------------------------------------|-------------|
@@ -220,7 +208,7 @@ Saves the User Interaction to the individual video
 | end_time        | string  | End time of the video watching (Format: "YYYY-MM-DD HH:mm:ss").    | Required    |
 | is_liked        | boolean | Indicates whether the video is liked (true/false).    | Required    |
 
-## Example Request
+### _Example Request_
 
 ```json
 {
@@ -231,7 +219,7 @@ Saves the User Interaction to the individual video
     "is_liked": true
 }
 ```
-## Example Response Data
+### _Example Response Data_
 The API response returns the following JSON structure:
 
 | Field         | Type    | Description                                           |
