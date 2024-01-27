@@ -24,7 +24,7 @@ To start the session user need to provide the access code that he received
 
 ```json
 {
-    "access_key": 000000,
+    "access_key": 123456,
     "experiment_code": 1
 }
 ```
