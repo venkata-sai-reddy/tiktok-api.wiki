@@ -49,9 +49,10 @@ create table hashtag_info (
 );
 
 create table video_hashtag_map (
+	uniq_id BIGINT auto_increment,
 	video_id VARCHAR(50) NOT NULL,
 	hashtag_id BIGINT NOT NULL,
-    PRIMARY KEY (video_id, hashtag_id),
+    PRIMARY KEY (uniq_id),
     FOREIGN KEY (video_id) REFERENCES video_info (video_id),
     FOREIGN KEY (hashtag_id) REFERENCES hashtag_info (hashtag_id)
 );
@@ -85,4 +86,3 @@ create table participant_interactions (
 );
 
 INSERT INTO region_info (region_code, region_name) VALUES ('US', 'United States');
-SET time_zone = '-05:00';
