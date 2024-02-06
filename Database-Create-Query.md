@@ -1,3 +1,7 @@
+create database tiktok; 
+use  tiktok;
+
+
 create table region_info (
 	region_code VARCHAR(5) NOT NULL,
     region_name VARCHAR(50) NOT NULL,
