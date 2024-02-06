@@ -1,6 +1,3 @@
-create database tiktok; 
-use  tiktok;
-
 create table region_info (
 	region_code VARCHAR(5) NOT NULL,
     region_name VARCHAR(50) NOT NULL,
@@ -59,13 +56,14 @@ create table video_hashtag_map (
 
 create table auth_info (
 	auth_id CHAR(36) DEFAULT (uuid()),
+    auth_prefix VARCHAR(25),
     access_key INT UNIQUE,
     primary key(auth_id)
 );
 
 create table session_info (
     session_id CHAR(36) DEFAULT (uuid()),
-    auth_id CHAR(36),
+    auth_id CHAR(36) NOT null,
     experiment_condition INT NOT NULL,
     start_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     end_time TIMESTAMP DEFAULT (CURRENT_TIMESTAMP + INTERVAL 30 MINUTE),
@@ -83,6 +81,31 @@ create table participant_interactions (
     PRIMARY KEY (watch_id),
     FOREIGN KEY (video_id) REFERENCES video_info (video_id) ON DELETE CASCADE,
     FOREIGN KEY (session_id) REFERENCES session_info (session_id) ON DELETE CASCADE
+);
+
+create table video_url_data (
+    video_id VARCHAR(50) NOT NULL,
+    video_url TEXT,
+    PRIMARY KEY (video_id),
+    FOREIGN KEY (video_id) REFERENCES video_info (video_id)
+);
+
+CREATE TABLE conversation_info (
+    conversation_id CHAR(36) DEFAULT (uuid()) PRIMARY KEY,
+    participant1_id CHAR(36),
+    participant2_id CHAR(36),
+    FOREIGN KEY (participant1_id) REFERENCES auth_info (auth_id) ON DELETE CASCADE,
+    FOREIGN KEY (participant2_id) REFERENCES auth_info (auth_id) ON DELETE CASCADE
+);
+
+CREATE TABLE messages_info (
+    message_id CHAR(36) DEFAULT (uuid()) PRIMARY KEY,
+    conversation_id CHAR(36),
+    sender_id CHAR(36),
+    message_time timestamp,
+    content TEXT,
+    FOREIGN KEY (sender_id) REFERENCES auth_info (auth_id) ON DELETE CASCADE,
+    FOREIGN KEY (conversation_id) REFERENCES conversation_info (conversation_id) ON DELETE CASCADE
 );
 
 INSERT INTO region_info (region_code, region_name) VALUES ('US', 'United States');
