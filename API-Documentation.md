@@ -171,6 +171,7 @@ The API response returns the following JSON structure:
 | music_id        | string | Unique identifier for the associated music.                                                                            |
 | duration        | integer| Duration of the video in seconds.                                                                                      |
 | region_code     | string | Region code indicating the location (e.g., "US" for the United States).                                                |
+| video_url       | string | mp4 video url fetched from the rapid API                                                                               |
 
 ```json
 [
@@ -181,7 +182,8 @@ The API response returns the following JSON structure:
         "create_time": "2024-01-01T04:56:34-05:00",
         "music_id": "'7318912010770860846'",
         "duration": 60,
-        "region_code": "US"
+        "region_code": "US",
+        "video_url": "https://example.com/video1.mp4"
     },
     {
         "video_id": "'7318911886475545899'",
@@ -190,10 +192,120 @@ The API response returns the following JSON structure:
         "create_time": "2024-01-01T04:56:32-05:00",
         "music_id": "'7275512686313884422'",
         "duration": 60,
-        "region_code": "US"
+        "region_code": "US",
+        "video_url": "https://example.com/video2.mp4"
     },
 ]
 ```
+***
+
+## Get Video by video id
+
+Fetches Video Data based on the video id provided
+
+### **Endpoint:** 
+`POST /videos/id/`
+
+### _Request Form Data_
+
+| Parameter     | Type      | Description                                     | Requirement |
+|---------------|-----------|-------------------------------------------------|-------------|
+| video_id      | string    | Video unique Id specific to each video          | Required    |
+| session_id    | string    | New Unique identifier for the session.          | Required    |
+
+### _Example Request_
+
+```json
+{
+    "session_id": "6b03ee78-3625-4b99-926f-539c9616af94",
+    "video_id": "7318911919102922026"
+}
+```
+### _Example Response Data_
+The API response returns the following JSON structure:
+
+| Field           | Type   | Description                                                                                                            |
+|-----------------|--------|------------------------------------------------------------------------------------------------------------------------|
+| video_id        | string | Unique identifier for the video.                                                                                       |
+| description     | string | Description of the video.                                                                                              |
+| user_name       | string | User name associated with the video.                                                                                   |
+| create_time     | string | Time when the video was created .                                                                                      |
+| music_id        | string | Unique identifier for the associated music.                                                                            |
+| duration        | integer| Duration of the video in seconds.                                                                                      |
+| region_code     | string | Region code indicating the location (e.g., "US" for the United States).                                                |
+| video_url       | string | mp4 video url fetched from the rapid API                                                                               |
+| is_liked        | bool   | Is video liked by the user                                                                                             |
+
+```json
+{
+    "video_id": "7318911919102922026",
+    "description": "RUSSELL WILSON MAY NOT BE A BRONCO MUCH LONGER BUT HE IS A CLASS ACT #nba #basketball #k #nfl #sports #lebronjames #lakers #ballislife #mlb #nbabasketball #nike #lebron #nbaplayoffs #jordan #football #kobe #kobebryant #nbafinals #bball #explorepage #dunk #basket #nhl #michaeljordan #espn #explore #hoops #sport #nbanews #nbamemes #tiktok #seattleseahawks #Denver #Broncos #viral #viralvideo ",
+    "user_name": "misterfouroneone",
+    "create_time": "2024-01-01T04:56:34-05:00",
+    "music_id": "'7318912010770860846'",
+    "duration": 60,
+    "region_code": "US",
+    "video_url": "https://example.com/video.mp4",
+    "is_liked" : false
+}
+```
+***
+
+## Get Videos in Pagination
+
+Fetches List of Video Data based on the hashtags provided in chunk
+
+### **Endpoint:** 
+`POST /hashtag/videos/`
+
+### _Request Form Data_
+
+| Parameter     | Type         | Description                                          | Requirement |
+|---------------|--------------|------------------------------------------------------|-------------|
+| hashtags      | List[string] | List of Hashtags User choose                         | Required    |
+| page_size     | Integer      | Number of records to be in the Page (Default is 1)   | Optional    |
+| page          | Integer      | Page number (Default is 1)                           | Optional    |
+
+### _Example Request_
+
+```json
+{
+    "hashtags": ["mining", "nfl"]
+}
+```
+### _Example Response Data_
+The API response returns the following JSON structure:
+
+| Field           | Type   | Description                                                                                                            |
+|-----------------|--------|------------------------------------------------------------------------------------------------------------------------|
+| video_id        | string | Unique identifier for the video.                                                                                        |
+| description     | string | Description of the video.                                                                                              |
+| user_name       | string | User name associated with the video.                                                                                    |
+| create_time     | string | Time when the video was created .                                                                     |
+| music_id        | string | Unique identifier for the associated music.                                                                            |
+| duration        | integer| Duration of the video in seconds.                                                                                      |
+| region_code     | string | Region code indicating the location (e.g., "US" for the United States).                                                |
+| video_url       | string | mp4 video url fetched from the rapid API                                                                               |
+
+```json
+{
+    "total_pages": 13,
+    "current_page": 1,
+    "result": [
+        {
+            "video_id": "7317442933047807275",
+            "description": "Wifey shxt ðŸ˜®â€ðŸ’¨ðŸ’ðŸ»â€â™€ï¸ #makedinnerwithme #dinner #dinnerideas #dinnerwithme #cooking #cookwithme #bonappetit #fyp #fypage #fypã‚· #fypã‚·ã‚šviral #foryourpage #girlswithtattoos #altgirl #alttiktok #dadrock #dreads #locs #goddessbraids #siestakey #florida #4u #mondaymood #wifey #letseat ",
+            "user_name": "that_gh0ulmama",
+            "create_time": "2023-12-28T05:56:00-05:00",
+            "music_id": "7121130781983934466",
+            "duration": 60,
+            "region_code": "US",
+            "video_url": "https://example.com/video-mp4"
+        }
+    ]
+}
+```
+
 ***
 
 ## Save Participant Interaction
