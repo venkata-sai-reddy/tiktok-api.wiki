@@ -202,6 +202,7 @@ The API response returns the following JSON structure:
 ## Get Video by video id
 
 Fetches Video Data based on the video id provided
+video URL will be fetched on request
 
 ### **Endpoint:** 
 `POST /videos/id/`
@@ -254,6 +255,7 @@ The API response returns the following JSON structure:
 ## Get Videos in Pagination
 
 Fetches List of Video Data based on the hashtags provided in chunk
+video url will be fetched on request
 
 ### **Endpoint:** 
 `POST /hashtag/videos/`
