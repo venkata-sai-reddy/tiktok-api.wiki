@@ -5,6 +5,7 @@ Provide a brief overview of API's.
 ## Application Base URL
 
 URL: https://mindful-tiktok.vercel.app/tiktok/
+http://ec2-18-118-105-19.us-east-2.compute.amazonaws.com:8000/tiktok/
 
 ## Session Start
 
