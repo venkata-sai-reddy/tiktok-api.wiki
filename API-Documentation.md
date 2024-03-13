@@ -4,9 +4,7 @@ Provide a brief overview of API's.
 
 ## Application Base URL
 
-URL: https://mindful-tiktok.vercel.app/tiktok/
-
-http://ec2-18-118-105-19.us-east-2.compute.amazonaws.com:8000/tiktok/
+URL: 
 
 ## Session Start
 
@@ -471,7 +469,155 @@ Fetches the Experiment Condition based on the session and experiment
 `POST /experiment/fetch/`
 
 ### _Request Form Data_
-Yet to build
+
+| Parameter     | Type     | Description                                          | Requirement |
+|---------------|----------|------------------------------------------------------|-------------|
+| session_id    | string   | New Unique identifier for the session.               | Required    |
+| experiment    | object   | Experiment objects which differ from each experiment | Required    |
+
+> ### _Experiment Condition 1_
+
+> | Parameter     | Type     | Description                                                      | Requirement |
+> |---------------|----------|------------------------------------------------------------------|-------------|
+> | page_no       | integer  | Page no is an int field that specifies which page (1,2,3,4,5)    | Required    |
+
+
+> ### _Experiment Condition 2_
+
+> | Parameter     | Type     | Description                                                      | Requirement |
+> |---------------|----------|------------------------------------------------------------------|-------------|
+> | page_no       | integer  | Page no is an int field that specifies which page (1,2,3,4,5)    | Required    |
+> | video_ids     | List(String) | List of watched 10 video in this page sequence | Required    |
+
+
+### _Example Request for Experiment 1_
+```json
+{
+    "session_id": "274c48ce-2a03-4148-a1e3-d56df4847046",
+    "experiment":{
+        "page_no":1
+    }
+}
+```
+
+### _Example Request for Experiment 2_
+
+```json
+{
+    "session_id": "2fca74b1-4f95-4260-a0c9-58b0985edf10",
+    "experiment":{
+        "page_no":1,
+        "video_ids": ["7334862587059817771", "7334838378220883246", "7334868347961625902", "7334865847019752750", "7334857460563332382", "7334849807963524395", "7334864713144110382", "7334866491508034859", "7334868111813791022", "7334865956021341482"]
+    }
+}
+```
+### _Example Response Data_
+The API response returns the following JSON structure:
+
+```json
+
+{
+    "experiment_condition": 1,
+    "experiment": {
+        "page_no": 1,
+        "hashtag_ratings": [
+            {
+                "hashtag_name": "49ers",
+                "rating": 5
+            },
+            {
+                "hashtag_name": "apple",
+                "rating": 5
+            },
+            {
+                "hashtag_name": "beyonce",
+                "rating": 5
+            },
+            {
+                "hashtag_name": "chef",
+                "rating": 5
+            },
+            {
+                "hashtag_name": "chiefs",
+                "rating": 5
+            }
+        ]
+    }
+}
+
+```
+
+```json
+{
+    "experiment_condition": 2,
+    "experiment": {
+        "page_no": 1,
+        "like_status": [
+            {
+                "video_id": "7334862587059817771",
+                "hashtag_name": "beyonce",
+                "status": 1,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334838378220883246",
+                "hashtag_name": "chef",
+                "status": -1,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334868347961625902",
+                "hashtag_name": "49ers",
+                "status": 1,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334865847019752750",
+                "hashtag_name": "beyonce",
+                "status": 1,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334857460563332382",
+                "hashtag_name": "chef",
+                "status": 1,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334849807963524395",
+                "hashtag_name": "apple",
+                "status": 0,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334864713144110382",
+                "hashtag_name": "beyonce",
+                "status": 1,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334866491508034859",
+                "hashtag_name": "beyonce",
+                "status": 1,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334868111813791022",
+                "hashtag_name": "chiefs",
+                "status": 0,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            },
+            {
+                "video_id": "7334865956021341482",
+                "hashtag_name": "beyonce",
+                "status": 0,
+                "video_thumbnail":"hbcjdbjbvbbv"
+            }
+        ]
+    }
+}
+```
+
 
 ***
 
@@ -551,7 +697,6 @@ The Close API save the total time spent on the interaction page/ chat page
 ### **Endpoint:** 
 `POST /experiment/chat/close/`
 
-### _Request Form Data_
 ### _Request Form Data_
 
 | Parameter     | Type     | Description                                          | Requirement |
